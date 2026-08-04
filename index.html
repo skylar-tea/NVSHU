@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>女书文化 - 用户登录</title>
+    <link href="../css/dl.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<script src="../js/dl.js" defer></script>
+
+    <!-- 背景装饰 -->
+    <div class="bg-cloud"></div>
+
+    <div class="container">
+        <div class="top-deco"></div>
+
+        <!-- 登录表单 -->
+        <div id="login-form">
+            <h2>用户登录</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>手机号码</label>
+                    <input type="tel" id="login-phone" placeholder="请输入11位手机号" maxlength="11">
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="login-pwd" placeholder="请输入密码">
+                </div>
+                <button type="submit" class="btn-submit">立即登录</button>
+            </form>
+            <div class="switch-mode">
+                还没有账号？<a onclick="toggleMode('register')">去注册</a>
+            </div>
+        </div>
+
+        <!-- 注册表单 -->
+        <div id="register-form" class="hidden">
+            <h2>新用户注册</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>手机号码</label>
+                    <input type="tel" id="reg-phone" placeholder="请输入11位手机号" maxlength="11">
+                </div>
+                <div class="form-group">
+                    <label>设置密码</label>
+                    <input type="password" id="reg-pwd" placeholder="8位以上，含大小写及数字">
+                </div>
+                <div class="form-group">
+                    <label>确认密码</label>
+                    <input type="password" id="reg-pwd-confirm" placeholder="请再次输入密码">
+                </div>
+                <button type="submit" class="btn-submit">注册并登录</button>
+            </form>
+            <div class="switch-mode">
+                已有账号？<a onclick="toggleMode('login')">去登录</a>
+            </div>
+        </div>
+
+        <!-- 底部第三方登录 -->
+        <div class="social-login">
+            <span class="social-title">其他登录方式</span>
+            <div class="social-icons">
+                <div class="icon-btn icon-wechat" title="微信登录" onclick="alert('微信登录接口开发中...')">W</div>
+                <div class="icon-btn icon-qq" title="QQ登录" onclick="alert('QQ登录接口开发中...')">Q</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 错误/成功提示弹窗 -->
+    <div class="modal-overlay" id="custom-modal">
+        <div class="modal-box">
+            <span class="modal-icon" id="modal-icon">⚠️</span>
+            <p class="modal-msg" id="modal-text">提示信息</p>
+            <button class="modal-btn" onclick="closeModal()">确定</button>
+        </div>
+    </div>
+
+    
+</body>
+</html>

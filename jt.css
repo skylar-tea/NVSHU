@@ -1,0 +1,193 @@
+@charset "utf-8";
+/* CSS Document */
+
+        /* --- 全局重置与基础样式 --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #2b201a; /* 深褐底色 */
+            color: #e0d6c8; /* 浅米色正文 */
+            font-family: "KaiTi", "STKaiti", "SimSun", serif; /* 优先楷体 */
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- 顶部标题区 --- */
+        .header-section {
+            text-align: center;
+            padding: 80px 20px 40px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent);
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            color: #d4b88c; /* 哑光金 */
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+            font-weight: normal;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .sub-title {
+            font-size: 1rem;
+            color: #8c7b6c;
+            letter-spacing: 2px;
+            font-family: "Arial", sans-serif; /* 英文用无衬线体对比 */
+            text-transform: uppercase;
+        }
+
+        /* --- 核心展示区 (模仿截图中的视频框) --- */
+        .showcase-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 20px auto 60px;
+            border: 1px solid rgba(212, 184, 140, 0.3); /* 金色半透明边框 */
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 这里放一张大图或者视频封面 */
+        .showcase-media {
+            width: 100%;
+            height: 500px; 
+            background-image: url("../images/1.png"); /* 占位图：古建筑/乡村 */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 模拟播放按钮 (如果是视频) */
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            border: 2px solid rgba(255,255,255,0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(0,0,0,0.3);
+        }
+        
+        .play-btn::after {
+            content: '';
+            display: block;
+            width: 0; 
+            height: 0; 
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 16px solid white;
+            margin-left: 4px;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            background: rgba(212, 184, 140, 0.4);
+            border-color: #d4b88c;
+        }
+
+        /* --- 内容详情区 (左右布局) --- */
+        .content-section {
+            width: 85%;
+            max-width: 1100px;
+            margin: 0 auto 80px;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        /* 偶数个section反转布局 (右图左文) */
+        .content-section.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .text-box {
+            flex: 1;
+        }
+
+        .img-box {
+            flex: 1;
+            height: 350px;
+            border-radius: 2px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 184, 140, 0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .img-box:hover img {
+            transform: scale(1.05);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #d4b88c;
+            margin-bottom: 20px;
+            border-left: 4px solid #8d4024; /* 朱砂红装饰条 */
+            padding-left: 15px;
+
+        }
+
+        .section-text {
+            font-size: 1.1rem;
+            text-align: justify;
+            color: #bfaea0;
+            margin-bottom: 25px;
+        }
+
+        .read-more {
+            font-size: 1rem;
+            color: #d4b88c;
+            border-bottom: 1px dashed #d4b88c;
+            padding-bottom: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .read-more:hover {
+            color: #fff;
+            border-bottom-style: solid;
+        }
+
+        /* --- 底部 --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #5d4c41;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- 响应式 --- */
+        @media (max-width: 768px) {
+            .content-section, .content-section.reverse {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .img-box {
+                width: 100%;
+                height: 250px;
+            }
+            .main-title { font-size: 2.5rem; }
+            .showcase-media { height: 250px; }
+        }
+

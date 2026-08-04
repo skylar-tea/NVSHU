@@ -1,0 +1,261 @@
+/* css/app-style.css */
+
+/* --- 全局设置 --- */
+:root {
+    --bg-color: #2b221e;       /* 深褐色背景 */
+    --text-gold: #d4af37;      /* 金色标题 */
+    --text-light: #e0d6cc;     /* 浅色正文 */
+    --accent-dark: #1a1512;    /* 更深的背景块 */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-light);
+    font-family: 'Noto Serif SC', 'Songti SC', serif; /* 宋体风格 */
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+/* --- 导航栏 --- */
+.nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(43, 34, 30, 0.95);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-logo {
+    font-family: 'Ma Shan Zheng', cursive; /* 书法字体 */
+    font-size: 24px;
+    color: var(--text-gold);
+    letter-spacing: 2px;
+}
+
+.nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--text-gold);
+}
+
+/* --- Hero 首屏区域 --- */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background: radial-gradient(circle at center, #3e302a 0%, var(--bg-color) 70%);
+    padding-top: 60px;
+}
+
+/* 模拟云纹背景效果 */
+.cloud-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/yunwen.png'); /* 如果有云纹素材可填入 */
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+.app-logo-container {
+    margin-bottom: 20px;
+}
+
+.app-logo-img {
+    width: 400px;
+    height: 400px;
+    border-radius: 25px; /* 圆角矩形，符合App图标特征 */
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.3); /* 发光效果 */
+    object-fit: cover;
+}
+
+.logo-placeholder {
+    width: 120px;
+    height: 120px;
+    background: var(--text-gold);
+    color: var(--bg-color);
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 20px;
+    margin: 0 auto;
+}
+
+.main-title {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 60px;
+    color: var(--text-gold);
+    margin-bottom: 10px;
+    letter-spacing: 5px;
+}
+
+.sub-title {
+    font-family: 'Times New Roman', serif;
+    font-size: 16px;
+    color: #8c7b70;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+}
+
+.intro-text {
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto 50px;
+    color: #bfaea0;
+}
+
+.download-btn {
+    display: inline-block;
+    padding: 12px 40px;
+    border: 1px solid var(--text-gold);
+    color: var(--text-gold);
+    text-decoration: none;
+    font-size: 16px;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+}
+
+.download-btn:hover {
+    background: var(--text-gold);
+    color: var(--bg-color);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+}
+
+/* --- 功能展示区 --- */
+.features-section {
+    padding: 100px 20px;
+    background-color: var(--accent-dark);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.feature-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 120px;
+    gap: 50px;
+}
+
+/* 偶数行反转布局 */
+.feature-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.feature-text {
+    flex: 1;
+}
+
+.feature-text h2 {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 36px;
+    color: var(--text-gold);
+    margin-bottom: 20px;
+}
+
+.feature-text p {
+    font-size: 16px;
+    color: #bfaea0;
+    margin-bottom: 20px;
+}
+
+.feature-list {
+    list-style: none;
+    margin-top: 30px;
+}
+
+.feature-list li {
+    margin-bottom: 15px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.feature-list span {
+    color: var(--text-gold);
+    margin-right: 15px;
+    font-size: 12px;
+}
+
+.feature-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* 手机外壳模拟 */
+.phone-mockup {
+    width: 280px;
+    height: 580px;
+    background: #000;
+    border-radius: 40px;
+    border: 8px solid #443630; /* 手机边框颜色 */
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    overflow: hidden;
+    position: relative;
+}
+
+.phone-mockup img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+}
+
+/* --- 底部 --- */
+.footer {
+    text-align: center;
+    padding: 40px;
+    background: var(--bg-color);
+    color: #5c5048;
+    font-size: 12px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* --- 响应式适配 --- */
+@media (max-width: 768px) {
+    .feature-row, .feature-row.reverse {
+        flex-direction: column;
+        text-align: center;
+        margin-bottom: 80px;
+    }
+    
+    .feature-list li {
+        justify-content: center;
+    }
+    
+    .main-title {
+        font-size: 40px;
+    }
+    
+    .nav-bar {
+        padding: 15px 20px;
+    }
+}

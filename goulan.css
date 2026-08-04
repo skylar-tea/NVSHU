@@ -1,0 +1,135 @@
+@charset "utf-8";
+/* CSS Document */
+
+        /* --- 全局重置与基础样式 --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #2b201a; /* 深褐底色 */
+            color: #e0d6c8; /* 浅米色正文 */
+            font-family: "KaiTi", "STKaiti", serif; /* 楷体，呼应文化主题 */
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* --- 顶部标题区 --- */
+        .header-section {
+            text-align: center;
+            padding: 80px 20px 40px;
+            background: radial-gradient(circle at center, #4a3b32 0%, #2b201a 70%);
+        }
+
+        .main-title {
+            font-size: 48px;
+            color: #d4b88c; /* 哑光金 */
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+            font-weight: normal;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .sub-title {
+            font-family: "Times New Roman", serif;
+            font-size: 16px;
+            color: #8c7b6c;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- 主要内容容器 --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* --- 通用板块样式 (模仿截图风格) --- */
+        .section-block {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 80px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards; /* 简单的入场动画 */
+        }
+
+        /* 偶数板块反转布局 (右图左文) */
+        .section-block.reverse {
+            flex-direction: row-reverse;
+        }
+
+        /* 图片区域 */
+        .img-wrapper {
+            flex: 1;
+            position: relative;
+            border: 1px solid rgba(212, 184, 140, 0.3); /* 金色细边框 */
+            padding: 5px;
+            background: rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .img-wrapper:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 184, 140, 0.6);
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: sepia(0.2) contrast(1.1); /* 轻微复古滤镜 */
+        }
+
+        /* 文字区域 */
+        .text-content {
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 28px;
+            color: #d4b88c;
+            margin-bottom: 20px;
+            border-left: 3px solid #8d4024; /* 朱砂红装饰条 */
+            padding-left: 15px;
+        }
+
+        .section-desc {
+            font-size: 16px;
+            text-align: justify;
+            color: #bfaea0;
+            margin-bottom: 25px;
+        }
+
+        .read-more {
+            display: inline-block;
+            color: #d4b88c;
+            text-decoration: none;
+            font-size: 14px;
+            border-bottom: 1px dashed #8c7b6c;
+            transition: all 0.3s;
+        }
+
+        .read-more:hover {
+            color: #fff;
+            border-bottom-style: solid;
+        }
+
+        /* --- 动画关键帧 --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 响应式适配 --- */
+        @media (max-width: 768px) {
+            .section-block, .section-block.reverse {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .main-title { font-size: 32px; }
+        }
+
