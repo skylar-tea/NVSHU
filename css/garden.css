@@ -1,0 +1,167 @@
+@charset "utf-8";
+/* CSS Document */
+/* css/garden.css */
+
+/* --- 全局重置 --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* 核心背景：模拟参考图的深褐色径向渐变 */
+    background: radial-gradient(circle at center, #4a3b32 0%, #1f1815 100%);
+    color: #e0d6cc; /* 米白色正文 */
+    font-family: 'Noto Serif SC', 'Songti SC', serif;
+    line-height: 1.8;
+    min-height: 100vh;
+}
+
+/* --- 导航栏 --- */
+.nav-bar {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px 0;
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-bar a {
+    color: #bfa588;
+    text-decoration: none;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.nav-bar a:hover, .nav-bar a.active {
+    color: #fff;
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+}
+
+/* --- 页面标题 --- */
+.page-header {
+    text-align: center;
+    padding: 60px 20px 40px;
+}
+
+.main-title {
+    font-family: 'Ma Shan Zheng', cursive; /* 书法字体 */
+    font-size: 3.5rem;
+    color: #d4af37; /* 金色 */
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.sub-title {
+    font-size: 1rem;
+    color: #a89f91;
+    letter-spacing: 2px;
+}
+
+/* --- 内容容器 --- */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- 景点卡片布局 --- */
+.spot-section {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 80px;
+    background: rgba(255, 255, 255, 0.03); /* 轻微的背景提亮 */
+    padding: 30px;
+    border-radius: 4px;
+    border: 1px solid rgba(212, 175, 55, 0.1); /* 淡淡的金边 */
+}
+
+/* 图片区域 */
+.spot-image {
+    flex: 1;
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.spot-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.spot-image:hover img {
+    transform: scale(1.05); /* 悬停放大效果 */
+}
+
+/* 文字区域 */
+.spot-content {
+    flex: 1;
+}
+
+.spot-content h2 {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 2rem;
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+.spot-content p {
+    font-size: 1.05rem;
+    color: #ccc;
+    text-align: justify;
+    margin-bottom: 20px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border: 1px solid #bfa588;
+    color: #bfa588;
+    font-size: 0.8rem;
+    border-radius: 20px;
+}
+
+/* --- 反向布局 (用于交替排版) --- */
+.spot-section.reverse {
+    flex-direction: row-reverse;
+}
+
+/* --- 底部操作 --- */
+.footer-action {
+    text-align: center;
+    margin-top: 50px;
+    padding-bottom: 50px;
+}
+
+.back-link {
+    color: #888;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.back-link:hover {
+    color: #d4af37;
+}
+
+/* --- 响应式适配 (手机端) --- */
+@media (max-width: 768px) {
+    .spot-section, .spot-section.reverse {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .main-title {
+        font-size: 2.5rem;
+    }
+    
+    .spot-content p {
+        text-align: left;
+    }
+}

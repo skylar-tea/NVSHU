@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>女书之韵</title>
+    <link href="../css/sy.css" rel="stylesheet" type="text/css">
+	
+
+    <!-- 在此处添加侧边栏所需的 CSS 样式 -->
+   
+</head>
+<body>
+	<script src="../js/sy.js" defer></script>
+    <!-- 顶部导航栏 -->
+    <div class="nav-bar">
+        <a href="../html/首页.html">首页</a>
+        <a href="../html/origin.html">女书发源</a>
+        <a href="../html/inherit.html">女书传承</a>
+        <a href="../html/recognize.html">女书文字识别</a>
+    </div>
+
+    <!-- 相对定位云纹层 -->
+    <div class="cloud-wrap">
+        <div class="cloud-left"></div>
+        <div class="cloud-right"></div>
+    </div>
+
+    <!-- 顶部标题横幅 -->
+    <div class="banner">
+        <div class="carousel">
+            <div class="carousel-slide active" style="background-image: url('../images/b1.jpg');"></div>
+            <div class="carousel-slide" style="background-image: url('../images/b2.jpg');"></div>
+            <div class="carousel-slide" style="background-image: url('../images/b3.jpg');"></div>
+
+            <button class="carousel-arrow prev">&#10094;</button>
+            <button class="carousel-arrow next">&#10095;</button>
+        </div>
+
+        <div class="banner-title">女书之韵</div>
+        <div class="banner-en">The charm of Nü-shu</div>
+    </div>
+
+    <!-- 视频模块 -->
+    <div class="video-wrap">
+        <video controls poster="../images/bk1.jpg">
+            <source src="../video/video.mp4" type="video/mp4">
+            您的浏览器不支持视频播放
+        </video>
+    </div>
+	<!-- 新增：跳转女书园景点的链接 -->
+    <div style="text-align: center; margin: 30px 0;">
+    <!-- 注意：这里去掉了 color 属性，直接在 a 标签里写颜色 -->
+    <a href="garden.html" target="_blank" class="app-link-btn" style="color: antiquewhite; text-decoration: none;">
+        游览女书园 &gt;&gt;
+    </a>
+</div>
+
+    <!-- 正文内容板块 -->
+    <div class="content-wrap">
+        <!-- 第一个板块 -->
+        <div class="guide-item" id="origin">
+            <img class="guide-img" src="../images/1.png" alt="起源">
+            <div class="text-part">
+                <h3>江永女书起源</h3>
+                <p>女书流传于湖南永州江永县，是世界上唯一专属女性的文字...</p>
+                <!-- 触发器：注意这里不需要 data-text，数据在 JS 中管理 -->
+                <a href="javascript:void(0);" class="detail-trigger">了解更多</a>
+            </div>
+        </div>
+
+        <!-- 第二个板块 -->
+        <div class="guide-item" style="flex-direction:row-reverse;" id="feature">
+            <img class="guide-img" src="../images/2.png" alt="特点">
+            <div class="text-part">
+                <h3>文字形制特点</h3>
+                <p>女书属于音节文字，一个符号对应当地方言一个读音...</p>
+                <a href="javascript:void(0);" class="detail-trigger">了解更多</a>
+            </div>
+        </div>
+
+        <!-- 第三个板块 -->
+        <div class="guide-item" id="inherit">
+            <img class="guide-img" src="../images/3.png" alt="传承">
+            <div class="text-part">
+                <h3>当代传承发展</h3>
+                <p>如今女书走出深山，衍生出书法、文创、装饰纹样...</p>
+                <a href="javascript:void(0);" class="detail-trigger">了解更多</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 新增：侧边栏与遮罩层结构 (放在 body 最底部) -->
+    <!-- ========================================== -->
+
+    <!-- 遮罩层：点击可关闭侧边栏 -->
+    <div id="sidebar-overlay"></div>
+
+    <!-- 左侧侧边栏：主要展示图片/视觉元素 -->
+    <div id="left-sidebar" class="side-panel left">
+        <button class="close-btn">&times;</button>
+        <div class="panel-content image-container">
+            <img id="side-img" src="../images/nv ex.png" alt="详情图片">
+        </div>
+    </div>
+
+    <!-- 右侧侧边栏：主要展示详细文字信息 -->
+    <div id="right-sidebar" class="side-panel right">
+        <button class="close-btn">&times;</button>
+        <div class="panel-content text-container">
+            <h2 id="side-title">标题</h2>
+            <div id="side-text" class="scrollable-text">
+                <!-- 详细内容将在这里显示 -->
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

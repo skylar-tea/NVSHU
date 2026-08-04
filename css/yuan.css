@@ -1,0 +1,156 @@
+@charset "utf-8";
+/* CSS Document */
+
+
+/* --- 全局设置 --- */
+body {
+    margin: 0;
+    padding: 0;
+    /* 模拟参考图的深褐色径向渐变背景 */
+    background: radial-gradient(circle at center, #4a3b32 0%, #1f1815 100%);
+    color: #e0d6cc; /* 米白色正文 */
+    font-family: 'Noto Serif SC', 'Songti SC', serif; /* 优先使用思源宋体 */
+    line-height: 1.8;
+    min-height: 100vh;
+}
+
+/* --- 顶部导航栏 --- */
+.nav-bar {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.nav-bar a {
+    color: #bfa588; /* 暗金色链接 */
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.nav-bar a:hover {
+    color: #fff;
+    text-shadow: 0 0 5px rgba(191, 165, 136, 0.5);
+}
+
+/* --- 页面主标题 --- */
+.page-header {
+    text-align: center;
+    padding: 60px 0 40px;
+}
+
+.main-title {
+    font-family: 'Ma Shan Zheng', cursive; /* 书法字体 */
+    font-size: 48px;
+    color: #d4af37; /* 亮金色 */
+    margin-bottom: 10px;
+    letter-spacing: 5px;
+}
+
+.sub-title {
+    font-size: 14px;
+    color: #8c7b70;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* --- 内容容器 --- */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+/* --- 展示卡片 (核心布局) --- */
+.showcase-card {
+    display: flex;
+    background: rgba(255, 255, 255, 0.03); /* 极淡的背景层 */
+    border: 1px solid rgba(212, 175, 55, 0.2); /* 金色微光边框 */
+    border-radius: 4px;
+    margin-bottom: 50px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* 偶数卡片图片在右侧 (可选) */
+.showcase-card.reverse {
+    flex-direction: row-reverse;
+}
+
+/* 图片区域 */
+.card-image {
+    flex: 1;
+    min-height: 300px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 保持比例填充 */
+    transition: transform 0.5s ease;
+}
+
+.showcase-card:hover .card-image img {
+    transform: scale(1.05); /* 悬停轻微放大 */
+}
+
+/* 文字内容区域 */
+.card-content {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.artifact-name {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 28px;
+    color: #d4af37;
+    margin-bottom: 15px;
+    border-left: 3px solid #d4af37;
+    padding-left: 15px;
+}
+
+.artifact-desc {
+    font-size: 15px;
+    color: #ccc;
+    text-align: justify;
+    margin-bottom: 25px;
+}
+
+/* 底部按钮 */
+.detail-btn {
+    align-self: flex-start;
+    padding: 8px 20px;
+    border: 1px solid #bfa588;
+    color: #bfa588;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.detail-btn:hover {
+    background: #bfa588;
+    color: #1a1512;
+}
+
+/* --- 响应式适配 --- */
+@media (max-width: 768px) {
+    .showcase-card, .showcase-card.reverse {
+        flex-direction: column; /* 手机端改为上下排列 */
+    }
+    
+    .card-image {
+        min-height: 200px;
+    }
+    
+    .card-content {
+        padding: 25px;
+    }
+}

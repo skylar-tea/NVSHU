@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>女书发源地 - 核心流传区域</title>
+   
+<link href="../css/origin-style.css" rel="stylesheet" type="text/css">
+</head>
+<body class="origin-page">
+	<script src="../js/origin.js" defer></script>
+
+    <!-- 顶部导航栏 (保持一致) -->
+    <div class="nav-bar">
+        <a href="../html/首页.html">首页</a>
+        <a href="../html/origin.html">女书发源</a>
+        <a href="../html/inherit.html">女书传承</a>
+        <a href="../html/recognize.html">女书文字识别</a>
+    </div>
+
+    <!-- 背景纹理层 -->
+    <div class="bg-texture"></div>
+
+    <!-- 主容器 -->
+    <main class="map-container">
+        <!-- 左上角装饰：云纹/木刻风 -->
+        <div class="deco-cloud top-left"></div>
+        <div class="deco-title">
+            <h1>女书发源地</h1>
+            <p>The Origin of Nü-shu</p>
+        </div>
+
+        <!-- 添加的两片云彩 -->
+        <img src="../images/yun.png" alt="左云" class="cloud cloud-left">
+        <img src="../images/yun1.png" alt="右云" class="cloud cloud-right">
+
+        <!-- 核心地图区域 -->
+          <!-- 核心地图区域 -->
+    <div class="map-circle">
+        <!-- 地图底图 -->
+        <img src="../images/map.jpg" alt="江永女书流传区域地图" class="map-bg">
+
+        <!-- 交互热点 (Hotspots) - 改为 a 标签跳转 -->
+        <a href="shangjiangwei.html" class="hotspot" style="top: 35%; left: 65%;">
+            <span class="dot"></span>
+            <span class="label">上江圩镇</span>
+        </a>
+
+        <a href="jingtian.html" class="hotspot" style="top: 55%; left: 50%;">
+            <span class="dot"></span>
+            <span class="label">荆田村</span>
+        </a>
+
+        <a href="xiaojiang.html" class="hotspot" style="top: 80%; left: 50%;">
+            <span class="dot"></span>
+            <span class="label">消江源</span>
+        </a>
+
+        <a href="goulan.html" class="hotspot" style="top: 45%; left: 20%;">
+            <span class="dot"></span>
+            <span class="label">勾蓝瑶寨</span>
+        </a>
+    </div>
+
+    <!-- 右下角说明 -->
+    <div class="map-caption">
+        <h2>核心流传区域</h2>
+        <p>Core transmission area</p>
+        <div class="mini-maps">
+            <!-- 小圆圈示意图 -->
+        </div>
+    </div>
+
+        <!-- 右下角说明 -->
+        <div class="map-caption">
+            <h2>核心流传区域</h2>
+            <p>Core transmission area</p>
+            <div class="mini-maps">
+                <!-- 小圆圈示意图 -->
+            </div>
+        </div>
+    </main>
+
+    <!-- 详情弹窗 (默认隐藏) -->
+    <div id="info-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <div class="modal-img-box">
+                    <img id="m-img" src="" alt="景点详情">
+                </div>
+                <div class="modal-text-box">
+                    <h3 id="m-title">标题</h3>
+                    <p id="m-desc">内容描述...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+</body>
+</html>

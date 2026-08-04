@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>女书传承人 - 瑶山神韵</title>
+    <!-- 引入字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link href="../css/ccr.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<script src="../js/inherit.js" defer></script>
+    <!-- 1. 新增：时间地点显示容器 -->
+    <div class="location-time">
+        <time_location>
+            <!-- 内容将由 JavaScript 填充 -->
+        </time_location>
+    </div>
+
+    <!-- 顶部导航 -->
+    <div class="nav-bar">
+        <a href="../html/首页.html">首页</a>
+        <a href="../html/origin.html">女书发源</a>
+        <a href="../html/inherit.html">女书传承</a>
+        <a href="../html/recognize.html">女书文字识别</a>
+    </div>
+
+    <!-- 主标题 -->
+    <header>
+        <div class="main-title">非遗传承人</div>
+        <div class="subtitle">聆听瑶山深处的女性私语</div>
+    </header>
+
+    <!-- 轮播图区域 -->
+    <div class="carousel-wrapper">
+        <!-- 左箭头 -->
+        <div class="nav-btn prev-btn" onclick="scrollCarousel(-1)">
+            <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+        </div>
+        <!-- 滚动轨道 -->
+        <div class="carousel-track" id="track">
+            <!-- 卡片由 JS 生成 -->
+        </div>
+        <!-- 右箭头 -->
+        <div class="nav-btn next-btn" onclick="scrollCarousel(1)">
+            <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+        </div>
+    </div>
+
+    <!-- 详情面板 -->
+    <div id="detail-panel">
+        <span class="close-btn" onclick="closeDetail()">×</span>
+        <div class="detail-layout">
+            <div class="detail-img">
+                <img id="d-img" src="" alt="">
+            </div>
+            <div class="detail-content">
+                <div class="detail-header">
+                    <div class="detail-name" id="d-name"></div>
+                    <div class="detail-subtitle" id="d-title"></div>
+                </div>
+                <div class="detail-section">
+                    <div class="section-title">生平简介</div>
+                    <div class="detail-text" id="d-bio"></div>
+                </div>
+                <div class="detail-section">
+                    <div class="section-title">主要成就</div>
+                    <div class="detail-text" id="d-achieve"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+	<!-- 2. 新增：跳转到女书原件页面的链接 -->
+	<div style="text-align: center; margin: 20px 0;">
+		<span class="time_location" onclick="window.location.href='../html/yuanjian.html'" style="cursor: pointer; display: inline-block; border-bottom: 1px solid; padding: 2px 0;">
+			查看女书原件图片与介绍 &gt;&gt;
+		</span>
+	</div>
+
+</body>
+</html>

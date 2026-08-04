@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>女书字符识别系统</title>
+    <!-- 引入外部 CSS 文件 -->
+    <link href="../css/wzsb.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <script src="../js/recognize.js" defer></script>
+
+    <!-- 导航栏 (保持不变) -->
+    <nav class="nav-bar">
+        <div class="nav-links">
+            <a href="../html/首页.html">首页</a>
+            <a href="../html/origin.html">女书发源</a>
+            <a href="../html/inherit.html">女书传承</a>
+            <a href="../html/recognize.html" class="active">女书文字识别</a>
+        </div>
+    </nav>
+
+    <!-- 顶部展示区 (保持不变) -->
+    <header class="hero-section">
+        <div class="cloud-overlay"></div>
+        <div class="vertical-title">
+            千古之谜
+            <div class="vertical-subtitle">The Mystery of Nushu</div>
+        </div>
+        <div class="media-wrapper">
+            <div class="media-frame" onclick="window.location.href='https://your-web-app-url.com'">
+                <img src="../images/11.png" alt="女书雅识 Logo" class="app-logo-img" onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\'color:#d4af37; font-size:24px; font-family:Ma Shan Zheng,cursive;\'>❖ 女书雅识 ❖</span>'">
+            </div>
+            <a href="app.html" target="_blank" class="app-link-btn">查看女书雅识 &gt;&gt;</a>
+        </div>
+    </header>
+
+    <!-- 识别功能区 (已修改) -->
+    <main class="recognition-area">
+        <div class="section-divider"></div>
+
+        <!-- 上传容器 -->
+        <div class="upload-container" onclick="document.getElementById('file-input').click()">
+            <div class="upload-icon">📷</div>
+            
+            <!-- 【修改处】移除了原来的 h3 和 p 文字标签 -->
+            
+            <!-- 图片预览区域 (新增) -->
+            <image id="preview-img" src="" alt="预览" style="display:none; max-width: 100%; max-height: 300px; margin-top: 15px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"></image>
+            
+            <!-- 隐藏的文件选择器 -->
+            <input type="file" id="file-input" accept="image/*" onchange="handleFileSelect(event)" style="display:none;">
+        </div>
+
+        <div class="loader" id="loader"></div>
+        <button class="btn-submit" onclick="startRecognition()">开始识别</button>
+
+        <!-- 结果展示 (保持不变) -->
+        <div class="result-section" id="result-section">
+            <div class="result-img-box">
+                <img src="../images/nv ex.png" alt="识别结果">
+            </div>
+            <div class="result-text-box">
+                <h2 class="result-title">识别结果：姐妹情深</h2>
+                <p class="result-desc">该字符通常用于表达女性之间深厚的情谊与结拜关系...</p>
+                <div class="char-detail">
+                    <span class="big-char">𛆁</span>
+                    <span>对应汉字：姐 / 妹</span>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,299 @@
+@charset "utf-8";
+/* CSS Document */
+
+/* --- 1. 全局变量与重置 (核心修复) --- */
+:root {
+    --bg-dark: #1a120e;       /* 深咖啡色背景，接近黑色但有暖意 */
+    --bg-card: #261c17;       /* 卡片背景色，比背景稍亮 */
+    --text-gold: #d4b88c;     /* 金色/米黄色主文字 */
+    --text-light: #e6d5b8;    /* 亮米色高亮文字 */
+    --text-gray: #999;        /* 辅助灰色文字 */
+    --accent-red: #8a3b3b;    /* 暗红色点缀（箭头、边框） */
+    --border-color: #3e2f26;  /* 边框颜色 */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark); /* 应用深色背景 */
+    color: var(--text-light);
+    font-family: 'Noto Serif SC', 'SimSun', serif; /* 优先使用宋体/衬线体 */
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* --- 2. 顶部信息栏 --- */
+.location-time {
+    text-align: center;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--text-gold);
+    font-size: 12px;
+    border-bottom: 1px solid var(--border-color);
+    letter-spacing: 1px;
+}
+
+/* --- 3. 导航栏 --- */
+.nav-bar {
+    width: 100%;
+    height: 70px;
+    background: rgba(26, 18, 14, 0.9); /* 半透明深色 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    backdrop-filter: blur(10px); /* 毛玻璃效果 */
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-bar a {
+    color: var(--text-gold);
+    text-decoration: none;
+    font-size: 18px;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.nav-bar a:hover {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(212, 184, 140, 0.5);
+}
+
+/* --- 4. 标题区 --- */
+header {
+    text-align: center;
+    padding-top: 120px;
+    padding-bottom: 50px;
+}
+
+.main-title {
+    font-family: 'Ma Shan Zheng', cursive, serif; /* 书法字体 */
+    font-size: 4.5rem;
+    color: var(--text-gold);
+    letter-spacing: 15px;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.subtitle {
+    color: var(--text-gray);
+    letter-spacing: 4px;
+    font-size: 1rem;
+    font-family: 'KaiTi', serif; /* 楷体副标题 */
+}
+
+/* --- 5. 轮播区域 --- */
+.carousel-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    padding: 20px 0 60px; /* 底部留白给阴影 */
+}
+
+/* 左右按钮 */
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    background: rgba(138, 59, 59, 0.2); /* 暗红半透明 */
+    border: 1px solid var(--accent-red);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.3s;
+}
+
+.nav-btn:hover {
+    background: var(--accent-red);
+    box-shadow: 0 0 15px rgba(138, 59, 59, 0.6);
+}
+
+.nav-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--text-gold);
+}
+
+.prev-btn { left: -60px; }
+.next-btn { right: -60px; }
+
+/* 滚动轨道 */
+.carousel-track {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    padding: 10px 20px;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox 隐藏滚动条 */
+}
+.carousel-track::-webkit-scrollbar { display: none; } /* Chrome 隐藏滚动条 */
+
+/* 人物卡片 */
+.card {
+    min-width: 240px;
+    background: var(--bg-card);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-red);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.card-img {
+    height: 300px;
+    background: #222;
+    overflow: hidden;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.card:hover .card-img img {
+    transform: scale(1.05); /* 图片轻微放大 */
+}
+
+.card-info {
+    padding: 20px 15px;
+    text-align: center;
+    background: linear-gradient(to bottom, #261c17, #1f1511);
+}
+
+.card-name {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 1.6rem;
+    color: var(--text-gold);
+    margin-bottom: 8px;
+}
+
+.card-title {
+    color: var(--text-gray);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+/* --- 6. 详情面板 (Modal) --- */
+#detail-panel {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 40px;
+    background: #231a15; /* 略亮于背景 */
+    border-radius: 4px;
+    display: none; /* 默认隐藏 */
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+    position: relative;
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#detail-panel.active {
+    display: block;
+}
+
+.detail-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+@media (min-width: 768px) {
+    .detail-layout {
+        flex-direction: row;
+    }
+}
+
+.detail-img {
+    flex: 1;
+    min-height: 350px;
+    border: 1px solid var(--text-gold);
+    padding: 4px; /* 金色内框效果 */
+}
+
+.detail-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.detail-content {
+    flex: 2;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: -20px;
+    right: 0;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    color: #666;
+    transition: 0.3s;
+}
+.close-btn:hover { color: #fff; }
+
+.detail-name {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 3rem;
+    color: var(--text-gold);
+    margin-bottom: 5px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.detail-subtitle {
+    color: var(--text-gray);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    display: block;
+    font-style: italic;
+}
+
+.section-title {
+    font-size: 1.3rem;
+    color: var(--accent-red); /* 红色标题 */
+    border-left: 4px solid var(--accent-red);
+    padding-left: 12px;
+    margin: 25px 0 15px;
+    font-weight: normal;
+}
+
+.detail-text {
+    line-height: 1.9;
+    color: #ccc;
+    text-align: justify;
+    font-size: 1rem;
+}
